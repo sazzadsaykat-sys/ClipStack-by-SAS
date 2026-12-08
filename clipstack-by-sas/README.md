@@ -13,7 +13,7 @@ Clipboard history · pinned items · paste as plain text · emoji, kaomoji &amp;
 ![Electron 33](https://img.shields.io/badge/Electron-33-47848F?logo=electron&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/License-MIT-2ea44f)
 
-[**Download**](../../releases/latest) · [Features](#features) · [Install](#install) · [Shortcuts](#shortcuts) · [Build from source](#build-from-source)
+[**Download**](https://drive.google.com/drive/folders/1Uzo4UaQ2ttRq7jW-L9Cex6LoKeQaKj2u?usp=drive_link) · [Features](#features) · [Install](#install) · [Shortcuts](#shortcuts) · [Build from source](#build-from-source)
 
 <img src="docs/screenshots/overview.png" alt="ClipStack by SAS: clipboard history, emoji panel, settings and dark mode" width="900">
 
@@ -45,7 +45,7 @@ Extras that Windows doesn't have: **search** in every tab, full **keyboard navig
 
 ## Install
 
-1. Download the DMG from the [latest release](../../releases/latest):
+1. Download the DMG from the [download folder](https://drive.google.com/drive/folders/1Uzo4UaQ2ttRq7jW-L9Cex6LoKeQaKj2u?usp=drive_link):
    - **`…-arm64.dmg`** for Apple Silicon Macs (M1 and later)
    - **`…-x64.dmg`** for Intel Macs
 
@@ -120,7 +120,7 @@ Requires **Node.js 20+**. Building the DMG requires **macOS**.
 
 ```bash
 git clone <this-repo-url>
-cd clipstack-by-sas
+cd ClipStack-by-SAS
 npm install
 
 npm start          # run from source

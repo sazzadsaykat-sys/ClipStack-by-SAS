@@ -9,6 +9,8 @@ The Windows clipboard history (**Win+V**) experience for your Mac, in your menu 
 - Light and dark mode, launch at login, skips concealed password-manager copies
 
 ### Download
+[Download from Google Drive](https://drive.google.com/drive/folders/1Uzo4UaQ2ttRq7jW-L9Cex6LoKeQaKj2u?usp=drive_link)
+
 - **ClipStack-by-SAS-1.0.0-arm64.dmg** for Apple Silicon (M1 and later)
 - **ClipStack-by-SAS-1.0.0-x64.dmg** for Intel Macs
 

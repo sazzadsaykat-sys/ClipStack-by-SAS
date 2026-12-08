@@ -79,7 +79,7 @@
   /* ------------------------------------------------------------- render */
   function render(keepScroll) {
     const prevScroll = content.scrollTop;
-    const selId = navEls()[sel]?.dataset.id;
+    const selId = keepScroll ? navEls()[sel]?.dataset.id : undefined;
     document.querySelectorAll('#tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === tab));
     search.placeholder = PLACEHOLDER[tab];
     renderSubhead();
@@ -241,7 +241,14 @@
 
   function clearQuery() { query = ''; search.value = ''; sel = 0; render(); search.focus(); }
 
+  function cancelRecording() {
+    if (!recording) return;
+    recording = null;
+    api.suspendHotkeys(false);
+  }
+
   function setTab(t) {
+    cancelRecording();
     tab = t; query = ''; search.value = ''; sel = 0; settingsOpen = false; settingsEl.hidden = true;
     if (t === 'emoji' && emojiCat === 'recent' && !getRecent().length) emojiCat = 'smileys';
     render(); search.focus();
@@ -327,6 +334,7 @@
   }, true);
 
   function toggleSettings() {
+    cancelRecording();
     settingsOpen = !settingsOpen;
     settingsEl.hidden = !settingsOpen;
     if (settingsOpen) renderSettings(); else search.focus();
@@ -410,7 +418,7 @@
 
   /* --------------------------------------------------------- keyboard */
   document.addEventListener('keydown', (e) => {
-    if (recording) return;
+    if (recording || e.isComposing) return; // don't steal Enter from input methods
     const meta = e.metaKey;
     if (e.key === 'Escape') {
       e.preventDefault();

@@ -14,7 +14,7 @@ You need **Node.js 20+** and, to test the app properly, a **Mac** (the tray icon
 
 ```bash
 git clone <this-repo-url>
-cd clipstack-by-sas
+cd ClipStack-by-SAS
 npm install
 npm start
 ```

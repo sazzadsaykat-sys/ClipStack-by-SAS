@@ -40,6 +40,7 @@ let lastSig = null;
 let saveTimer = null;
 let dataDir, imagesDir, historyFile, settingsFile;
 let hotkeyError = '';
+let hotkeysSuspended = false;
 
 /* ------------------------------------------------------------------ storage */
 function initPaths() {
@@ -133,7 +134,8 @@ function readClipboard() {
     return {
       kind: 'image',
       sig: viaImage ? sha('img', String(buf.length), buf.subarray(0, 4096), buf.subarray(-4096)) : cheapBufferSig(buf),
-      getPng: () => (rawBuffer('public.png') && !viaImage ? rawBuffer('public.png') : nativeImage.createFromBuffer(buf).toPNG()),
+      // createFromBuffer can't decode TIFF, so let the clipboard API convert it
+      getPng: () => (viaImage ? buf : rawBuffer('public.png') || clipboard.readImage().toPNG()),
     };
   }
   return null;
@@ -165,7 +167,7 @@ function addFromClipboard(c) {
       item.text = c.text; item.html = c.html; item.rtf = c.rtf;
     } else {
       const png = c.getPng();
-      if (!png || png.length > MAX_ITEM_BYTES) return;
+      if (!png || !png.length || png.length > MAX_ITEM_BYTES) return;
       const size = nativeImage.createFromBuffer(png).getSize();
       item.image = `${item.id}.png`;
       item.width = size.width; item.height = size.height; item.bytes = png.length;
@@ -216,17 +218,18 @@ function accessibilityTrusted(prompt = false) {
 
 async function pasteIntoFrontApp() {
   hidePanel();
-  if (!IS_MAC) return;
+  if (!IS_MAC) return false;
   await sleep(110);
   if (!accessibilityTrusted(false)) {
     accessibilityTrusted(true); // shows the system prompt
     notify('Copied — press ⌘V to paste', 'Allow ClipStack by SAS in System Settings → Privacy & Security → Accessibility to paste automatically.');
-    return;
+    return false;
   }
   // key code 9 = physical "V" key, so it works with any keyboard layout (including Bangla)
-  execFile('osascript', ['-e', 'tell application "System Events" to key code 9 using command down'], (err) => {
+  return new Promise((resolve) => execFile('osascript', ['-e', 'tell application "System Events" to key code 9 using command down'], (err) => {
     if (err) notify('Copied — press ⌘V to paste', 'ClipStack by SAS could not send the paste keystroke. Check Accessibility / Automation permissions.');
-  });
+    resolve(!err);
+  }));
 }
 
 function snapshotClipboard() {
@@ -248,7 +251,8 @@ async function insertText(text) {
   const snap = snapshotClipboard();
   clipboard.writeText(text);
   syncLastSig();
-  await pasteIntoFrontApp();
+  const pasted = await pasteIntoFrontApp();
+  if (!pasted) return; // keep it on the clipboard so ⌘V still works
   await sleep(450);
   restoreClipboard(snap);
 }
@@ -318,6 +322,7 @@ function showPanel(opts = {}) {
 function hidePanel() {
   if (!win || !win.isVisible()) return;
   win.hide();
+  if (hotkeysSuspended) registerHotkeys(); // shortcut recording was interrupted
   if (IS_MAC) app.hide(); // hands focus back to the app the user was typing in
 }
 
@@ -352,6 +357,7 @@ function broadcast() {
 
 function registerHotkeys() {
   globalShortcut.unregisterAll();
+  hotkeysSuspended = false;
   hotkeyError = '';
   const reg = (accel, fn, label) => {
     if (!accel) return;
@@ -410,7 +416,7 @@ function registerIpc() {
     if (patch && typeof patch === 'object') applySettings(patch);
     return snapshotState();
   });
-  ipcMain.handle('hotkeys:suspend', (_e, on) => { if (on) globalShortcut.unregisterAll(); else registerHotkeys(); });
+  ipcMain.handle('hotkeys:suspend', (_e, on) => { if (on) { hotkeysSuspended = true; globalShortcut.unregisterAll(); } else registerHotkeys(); });
   ipcMain.handle('app:openAccessibility', () => {
     accessibilityTrusted(true);
     shell.openExternal('x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility');

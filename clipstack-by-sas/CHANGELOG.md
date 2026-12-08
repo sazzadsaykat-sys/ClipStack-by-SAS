@@ -4,6 +4,16 @@ All notable changes to ClipStack by SAS are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+- Emoji, kaomoji and symbols are no longer replaced on the clipboard before the paste happens, or when auto-paste fails.
+- Global shortcuts no longer stay disabled after shortcut recording is interrupted.
+- TIFF-only images are no longer saved as empty files.
+- A new search or reopened panel selects the first result, not a previously selected one.
+- Enter no longer triggers a paste while an input method is composing.
+- Moved the project to the repository root so GitHub Actions and templates work.
+
 ## [1.0.0] - 2026-12-08
 
 First public release.
