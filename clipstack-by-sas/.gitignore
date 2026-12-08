@@ -1,0 +1,19 @@
+# dependencies and build output
+node_modules/
+dist/
+out/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# logs and editor files
+npm-debug.log*
+*.log
+.vscode/
+.idea/
+
+# environment
+.env
+.env.*

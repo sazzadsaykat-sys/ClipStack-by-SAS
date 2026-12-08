@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src file: data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>ClipStack by SAS</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <div id="top">
+    <div id="searchwrap">
+      <svg viewBox="0 0 20 20" width="14" height="14"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <input id="search" type="text" placeholder="Search clipboard" autocomplete="off" spellcheck="false">
+    </div>
+    <button id="gear" class="icon" title="Settings"><svg viewBox="0 0 20 20" width="17" height="17"><path fill="currentColor" d="M10 6.8a3.2 3.2 0 100 6.4 3.2 3.2 0 000-6.4zm7.3 4.2v-2l-1.9-.5a5.9 5.9 0 00-.6-1.4l1-1.7-1.4-1.4-1.7 1a5.9 5.9 0 00-1.4-.6L11 1.7H9l-.5 1.9a5.9 5.9 0 00-1.4.6l-1.7-1L4 4.6l1 1.7a5.9 5.9 0 00-.6 1.4l-1.9.5v2l1.9.5c.1.5.3 1 .6 1.4l-1 1.7L5.4 16l1.7-1c.4.3.9.5 1.4.6l.5 1.9h2l.5-1.9c.5-.1 1-.3 1.4-.6l1.7 1 1.4-1.4-1-1.7c.3-.4.5-.9.6-1.4l1.9-.5z"/></svg></button>
+  </div>
+  <nav id="tabs">
+    <button data-tab="clipboard" title="Clipboard history (⌘1)"><svg viewBox="0 0 20 20" width="17" height="17"><rect x="4" y="4" width="12" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="7" y="2" width="6" height="4" rx="1.2" fill="currentColor"/></svg></button>
+    <button data-tab="emoji" title="Emoji (⌘2)"><span class="g">😀</span></button>
+    <button data-tab="kaomoji" title="Kaomoji (⌘3)"><span class="g k">;-)</span></button>
+    <button data-tab="symbols" title="Symbols (⌘4)"><span class="g">Ω</span></button>
+  </nav>
+  <div id="subhead"></div>
+  <main id="content" tabindex="-1"></main>
+  <footer id="footer"></footer>
+  <section id="settings" hidden></section>
+</div>
+<div id="toast" hidden></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
